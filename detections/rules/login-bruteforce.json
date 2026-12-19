@@ -1,0 +1,36 @@
+{
+  "rule_id": "nginx-web-login-bruteforce",
+  "name": "Nginx Web Attack - DVWA Login Brute Force",
+  "description": "Alerts when a single source IP sends at least 5 failed login POST requests to DVWA within the rule window.",
+  "risk_score": 47,
+  "severity": "medium",
+  "type": "threshold",
+  "query": "event.dataset:\"nginx.access\" and url.path:\"/login.php\" and http.request.method:\"POST\" and http.response.status_code:302",
+  "language": "kuery",
+  "index": ["logs-nginx.access-*"],
+  "threshold": {
+    "field": ["source.ip"],
+    "value": 5
+  },
+  "interval": "1m",
+  "from": "now-2m",
+  "enabled": true,
+  "tags": ["web", "brute-force", "authentication", "nginx", "attack"],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0006",
+        "reference": "https://attack.mitre.org/tactics/TA0006/",
+        "name": "Credential Access"
+      },
+      "technique": [
+        {
+          "id": "T1110",
+          "reference": "https://attack.mitre.org/techniques/T1110/",
+          "name": "Brute Force"
+        }
+      ]
+    }
+  ]
+}

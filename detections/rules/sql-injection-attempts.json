@@ -1,0 +1,32 @@
+{
+  "rule_id": "nginx-web-sqli",
+  "name": "Nginx Web Attack - SQL Injection Attempt",
+  "description": "Detects SQL injection metacharacters combined with SQL keywords in Nginx query strings.",
+  "risk_score": 73,
+  "severity": "high",
+  "type": "query",
+  "query": "event.dataset:\"nginx.access\" and url.query:(*%27* or *%22*) and url.query:(*OR* or *or* or *UNION* or *union* or *SELECT* or *select* or *SLEEP* or *sleep* or *--* or *%23*)",
+  "language": "kuery",
+  "index": ["logs-nginx.access-*"],
+  "interval": "1m",
+  "from": "now-2m",
+  "enabled": true,
+  "tags": ["web", "sqli", "nginx", "attack"],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0001",
+        "reference": "https://attack.mitre.org/tactics/TA0001/",
+        "name": "Initial Access"
+      },
+      "technique": [
+        {
+          "id": "T1190",
+          "reference": "https://attack.mitre.org/techniques/T1190/",
+          "name": "Exploit Public-Facing Application"
+        }
+      ]
+    }
+  ]
+}
