@@ -1,0 +1,8 @@
+server.name: elk-security-monitoring-lab
+server.host: "0.0.0.0"
+elasticsearch.hosts: ["http://elasticsearch:9200"]
+elasticsearch.username: kibana_system
+elasticsearch.password: ${KIBANA_SYSTEM_PASSWORD}
+
+# Local demo only: Kibana is bound to 127.0.0.1 by compose.
+telemetry.enabled: false

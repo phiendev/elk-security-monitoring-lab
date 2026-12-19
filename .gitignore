@@ -1,0 +1,66 @@
+# --- Local environment & secrets -------------------------------------------------
+.env
+.env.*
+!.env.example
+*.local
+docker-compose.override.yml
+compose.override.yml
+
+# Certificates / keys (never commit real ones)
+*.pem
+*.key
+*.p12
+*.pfx
+certs/
+
+# Kubernetes / cloud credentials
+kubeconfig
+.kube/
+
+# --- Runtime data & logs ----------------------------------------------------------
+data/
+logs/
+es-data/
+kibana-data/
+nginx-logs/
+filebeat-data/
+*.log
+*.out
+
+# --- Attack / scan outputs --------------------------------------------------------
+reports/
+scan-results/
+zap-report.*
+nmap-*.txt
+nmap-*.xml
+*.pcap
+
+# --- Python (attack scripts, tooling) --------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Test / coverage / build artifacts -------------------------------------------
+coverage/
+*.prof
+dist/
+build/
+
+# --- Editors / OS ----------------------------------------------------------------
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.bak
