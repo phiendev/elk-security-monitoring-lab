@@ -65,8 +65,59 @@ services:
     networks:
       - elk
 
+  db:
+    image: mariadb:11.4
+    container_name: elk-dvwa-db
+    environment:
+      - MARIADB_DATABASE=${DVWA_DB_NAME:-dvwa}
+      - MARIADB_USER=${DVWA_DB_USER:-dvwa}
+      - MARIADB_PASSWORD=${DVWA_DB_PASSWORD:-local-demo-dvwa}
+      - MARIADB_ROOT_PASSWORD=${DVWA_DB_ROOT_PASSWORD:-local-demo-dvwa-root}
+    volumes:
+      - dvwa-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - elk
+
+  dvwa:
+    image: ${DVWA_IMAGE:-ghcr.io/digininja/dvwa:latest}
+    container_name: elk-dvwa
+    environment:
+      - DB_SERVER=db
+      - DB_DATABASE=${DVWA_DB_NAME:-dvwa}
+      - DB_USER=${DVWA_DB_USER:-dvwa}
+      - DB_PASSWORD=${DVWA_DB_PASSWORD:-local-demo-dvwa}
+      - DB_PORT=3306
+      - DEFAULT_SECURITY_LEVEL=low
+      - DISABLE_AUTHENTICATION=false
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - elk
+
+  nginx:
+    image: nginx:1.29-alpine
+    container_name: elk-nginx
+    volumes:
+      - ./config/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./config/nginx/conf.d:/etc/nginx/conf.d:ro
+      - nginx-logs:/var/log/nginx
+    ports:
+      - "127.0.0.1:${DVWA_HTTP_PORT:-8081}:80"
+    depends_on:
+      - dvwa
+    networks:
+      - elk
+
 volumes:
   es-data:
+  dvwa-db-data:
+  nginx-logs:
 
 networks:
   elk:
