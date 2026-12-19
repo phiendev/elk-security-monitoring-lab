@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
-.PHONY: help up down reset logs status setup-dvwa setup-kibana
+.PHONY: help up down reset logs status setup-dvwa setup-kibana attacks
 
 help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*## "; printf "\nUsage:\n  make \033[36m<target>\033[0m\n\nTargets:\n"} /^[a-zA-Z_-]+:.*?## / { printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
@@ -17,6 +17,9 @@ setup-dvwa: ## Re-initialize the DVWA database
 
 setup-kibana: ## Create the Nginx logs data view in Kibana
 	./scripts/setup-kibana.sh
+
+attacks: ## Send real web attack traffic to DVWA through Nginx
+	./scripts/attacks/run-all.sh
 
 reset: ## Stop the stack and delete volumes
 	./scripts/down.sh --volumes
