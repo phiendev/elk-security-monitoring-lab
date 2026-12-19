@@ -36,6 +36,8 @@ if (( count == 0 )); then
   exit 1
 fi
 
+"${ROOT_DIR}/scripts/setup-detections.sh"
+
 echo
 echo "Elasticsearch: ${ES_URL} (user: ${ELASTIC_USER})"
 echo "Kibana:        ${KIBANA_URL} (user: ${ELASTIC_USER})"

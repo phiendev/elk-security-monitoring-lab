@@ -4,5 +4,8 @@ elasticsearch.hosts: ["http://elasticsearch:9200"]
 elasticsearch.username: kibana_system
 elasticsearch.password: ${KIBANA_SYSTEM_PASSWORD}
 
+# Required by the detection engine (encrypted saved objects); local demo only.
+xpack.encryptedSavedObjects.encryptionKey: ${KIBANA_ENCRYPTION_KEY}
+
 # Local demo only: Kibana is bound to 127.0.0.1 by compose.
 telemetry.enabled: false

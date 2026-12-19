@@ -1,0 +1,32 @@
+{
+  "rule_id": "nginx-web-xss",
+  "name": "Nginx Web Attack - Cross-Site Scripting Attempt",
+  "description": "Detects HTML/script tags and JavaScript event handlers in Nginx query strings.",
+  "risk_score": 47,
+  "severity": "medium",
+  "type": "query",
+  "query": "event.dataset:\"nginx.access\" and url.query:(*%3Cscript* or *%3cscript* or *%3Cimg* or *%3cimg* or *%3Csvg* or *%3csvg* or *%3Ciframe* or *%3ciframe* or *onerror* or *onload* or *javascript* or *JavaScript*)",
+  "language": "kuery",
+  "index": ["logs-nginx.access-*"],
+  "interval": "1m",
+  "from": "now-2m",
+  "enabled": true,
+  "tags": ["web", "xss", "nginx", "attack"],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0002",
+        "reference": "https://attack.mitre.org/tactics/TA0002/",
+        "name": "Execution"
+      },
+      "technique": [
+        {
+          "id": "T1059.007",
+          "reference": "https://attack.mitre.org/techniques/T1059/007/",
+          "name": "Command and Scripting Interpreter: JavaScript"
+        }
+      ]
+    }
+  ]
+}

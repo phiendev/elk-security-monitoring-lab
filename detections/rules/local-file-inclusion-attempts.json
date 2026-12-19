@@ -1,0 +1,32 @@
+{
+  "rule_id": "nginx-web-lfi",
+  "name": "Nginx Web Attack - Local File Inclusion Attempt",
+  "description": "Detects directory traversal sequences and sensitive file paths in Nginx query strings.",
+  "risk_score": 73,
+  "severity": "high",
+  "type": "query",
+  "query": "event.dataset:\"nginx.access\" and url.query:(*..%2F* or *..%2f* or *..%5C* or *..%5c* or *%2e%2e* or *%2E%2E* or *etc%2Fpasswd* or *etc%2fpasswd* or *etc/passwd*)",
+  "language": "kuery",
+  "index": ["logs-nginx.access-*"],
+  "interval": "1m",
+  "from": "now-2m",
+  "enabled": true,
+  "tags": ["web", "lfi", "path-traversal", "nginx", "attack"],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0007",
+        "reference": "https://attack.mitre.org/tactics/TA0007/",
+        "name": "Discovery"
+      },
+      "technique": [
+        {
+          "id": "T1083",
+          "reference": "https://attack.mitre.org/techniques/T1083/",
+          "name": "File and Directory Discovery"
+        }
+      ]
+    }
+  ]
+}
