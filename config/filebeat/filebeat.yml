@@ -1,0 +1,31 @@
+filebeat.inputs:
+  - type: filestream
+    id: nginx-access
+    enabled: true
+    paths:
+      - /var/log/nginx/access.json.log
+    parsers:
+      - ndjson:
+          target: ""
+          add_error_key: true
+    fields:
+      service:
+        name: nginx
+    fields_under_root: true
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
+  username: "${ELASTIC_USER:elastic}"
+  password: "${ELASTIC_PASSWORD}"
+  index: "logs-nginx.access-default"
+
+setup.template.name: "logs-nginx.access-default"
+setup.template.pattern: "logs-nginx.access-*"
+setup.template.settings:
+  index.number_of_shards: 1
+  index.number_of_replicas: 0
+setup.ilm.enabled: false
+
+logging.level: info
+logging.to_files: false
+logging.to_stderr: true

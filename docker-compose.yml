@@ -114,10 +114,29 @@ services:
     networks:
       - elk
 
+  filebeat:
+    image: docker.elastic.co/beats/filebeat:${ELASTIC_VERSION:-8.19.26}
+    container_name: elk-filebeat
+    command: ["--environment", "container", "-e", "--strict.perms=false"]
+    environment:
+      - ELASTIC_PASSWORD=${ELASTIC_PASSWORD:?set ELASTIC_PASSWORD in .env}
+    volumes:
+      - ./config/filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - nginx-logs:/var/log/nginx:ro
+      - filebeat-data:/usr/share/filebeat/data
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+      nginx:
+        condition: service_started
+    networks:
+      - elk
+
 volumes:
   es-data:
   dvwa-db-data:
   nginx-logs:
+  filebeat-data:
 
 networks:
   elk:
